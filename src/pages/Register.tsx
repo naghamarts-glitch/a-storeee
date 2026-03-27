@@ -40,8 +40,9 @@ const Register = () => {
     try {
       await register(name, email, password, phone);
       navigate('/');
-    } catch (err: any) {
-      setError(err.message || 'Registration failed');
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : 'Registration failed';
+      setError(errorMessage);
     } finally {
       setIsLoading(false);
     }
@@ -51,8 +52,9 @@ const Register = () => {
     setError('');
     try {
       await googleLogin();
-    } catch (err: any) {
-      setError(err.message || 'Google login failed');
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : 'Google login failed';
+      setError(errorMessage);
     }
   };
 
