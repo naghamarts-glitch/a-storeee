@@ -39,7 +39,7 @@ const ServiceRequestModal: React.FC<ServiceRequestModalProps> = ({ isOpen, onClo
 
     setIsSubmitting(true);
     try {
-const response = await fetch('http://localhost/backend/create-service-request.php', {
+      const response = await fetch('/backend/create-service-request.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
